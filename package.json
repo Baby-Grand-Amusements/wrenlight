@@ -1,0 +1,23 @@
+{
+  "name": "wrenlight",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A watercolour roguelike RPG for the day after midwinter, when the king of all birds was caught and the sun forgot to rise.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve"
+  },
+  "dependencies": {
+    "excalibur": "^1.0.1"
+  },
+  "devDependencies": {
+    "@fontsource/im-fell-double-pica": "^6.0.0",
+    "@fontsource/im-fell-dw-pica": "^6.0.0",
+    "esbuild": "^0.28.2"
+  }
+}

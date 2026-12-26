@@ -1,0 +1,15 @@
+import * as ex from 'excalibur';
+import { makeEngine, painter } from './stage.js';
+import * as H from './heroes.js'; import * as F from './foes.js'; import { Backdrop, REALMS, land } from './realms.js';
+const { game, wash } = makeEngine(document.getElementById('game')); globalThis.game = game; globalThis.wash = wash;
+const q = new URLSearchParams(location.search), sc = new ex.Scene(); game.addScene('s', sc);
+const T0 = performance.now(), art = REALMS[+(q.get('r') ?? 0)].bake(); console.log('bake ms', performance.now() - T0); Object.assign(wash, { amb: art.amb, grade: art.grade, ink: art.ink });
+const h = land(7), bd = new Backdrop(art, { land: h, seed: 3, fg: [{ x: 300, i: 0, s: 1.2, dy: 60 }, { x: 1250, i: 1, s: 1.1, dy: 40 }] });
+const cam = globalThis.cam = { x: 1100, y: +(q.get('y') ?? 800) }, L = new H.Linnet(), w = new H.Wren(); globalThis.L = L; Object.assign(L, { x: 1000, y: 800, scale: +(q.get('s') ?? 1) }); L.go(q.get('p') ?? 'idle'); if (q.get('fly')) { L.flying = 1; L.vx = 380; L.vy = -60; } Object.assign(w, { x: 1120, y: 720, scale: 1 });
+sc.add(painter(0, (g, dt) => bd.back(g, cam.x - 640, cam.y - 360, dt)));
+sc.add(painter(1, g => { const P = art.props; g.spr(P.tree[0], 1420, h(1420) + 10); g.spr(P.tree[1], 620, h(620) + 10, { s: .8 }); g.spr(P.stone[0], 1210, h(1210) + 14); bd.ground(g, cam.x - 640); P.bush.forEach((b, i) => g.spr(b, 800 + i * 260, h(800 + i * 260) + 14)); }));
+const cast = (q.get('c') ?? '').split(',').filter(Boolean).map((n, i, a) => { const C = H[n] ?? F[n], o = new C(); o.x = 1100 + (i - (a.length - 1) / 2) * 1180 / a.length; o.y = +(q.get('y') ?? 800) + 20; o.scale = +(q.get('s') ?? 1); if (q.get('p')) o.go?.(q.get('p')); return o; }); globalThis.cast = cast;
+sc.add(painter(2, (g, dt) => { if (cast.length) { for (const o of cast) { o.step(dt); if (q.get('w')) o.wind = +q.get('w'); o.draw(g, dt); } return; } L.step(dt); w.step(dt); if (q.get('fly')) { L.x = 1000 + Math.sin(L.t) * 60; } w.draw(g, dt); L.draw(g, dt); }));
+sc.add(painter(5, g => bd.front(g, cam.x - 640, cam.y - 360)));
+sc.on('preupdate', () => { sc.camera.pos = ex.vec(cam.x, cam.y); Object.assign(wash.lights[0], { x: w.x - cam.x + 640, y: w.y - cam.y + 360, r: 260, p: 1, c: [1, .75, .4], a: .7 }); });
+game.start('s').then(() => { document.title = 'ready'; });
