@@ -6,7 +6,7 @@
 
 <p align="center">A watercolour roguelike RPG for the day after midwinter.<br>They caught the king of all birds, and the sun forgot to rise.</p>
 
-<p align="center"><a href="https://dills122.github.io/wrenlight/"><b>Play it in your browser</b></a></p>
+<p align="center"><a href="https://baby-grand-amusements.github.io/wrenlight/"><b>Play it in your browser</b></a></p>
 
 Fly a girl with a giant quill through three painted folk tales. Fight in turns, the old JRPG way: see who goes next, take your time, and hit a foe's weakness until it staggers. A small glowing wren fights beside you. If you fall, the night starts over, but the embers you brought home light candles that stay lit. Everyone in it speaks in rhyme.
 
@@ -19,7 +19,7 @@ Fly a girl with a giant quill through three painted folk tales. Fight in turns, 
 
 ## Play
 
-**[Play online](https://dills122.github.io/wrenlight/)**, nothing to install. It saves in your browser. You need a keyboard, and a mouse helps.
+**[Play online](https://baby-grand-amusements.github.io/wrenlight/)**, nothing to install. It saves in your browser. You need a keyboard, and a mouse helps.
 
 To run it yourself, you need [Node.js](https://nodejs.org) 20.11 or newer.
 
